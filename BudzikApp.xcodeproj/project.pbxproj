@@ -32,6 +32,14 @@
 		E21E0D5951DC0DF815AD91B2 /* BudzikApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 546238F26B023ADC49681EF2 /* BudzikApp.swift */; };
 		EA0F5A340BAA8FFAD7F1874D /* AlarmModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 535E3D8BCC85D5B140309875 /* AlarmModel.swift */; };
 		F451D517A16B3ABFAFF98EB6 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77CD78AA5AA27ECCD4C47CFC /* RootView.swift */; };
+		5F1000000000000000000001 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F2000000000000000000001 /* AppState.swift */; };
+		5F1000000000000000000002 /* NightTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F2000000000000000000002 /* NightTheme.swift */; };
+		5F1000000000000000000003 /* WheelTimePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F2000000000000000000003 /* WheelTimePicker.swift */; };
+		5F1000000000000000000004 /* SleepComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F2000000000000000000004 /* SleepComponents.swift */; };
+		5F1000000000000000000005 /* SetupScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F2000000000000000000005 /* SetupScreen.swift */; };
+		5F1000000000000000000006 /* SleepScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F2000000000000000000006 /* SleepScreen.swift */; };
+		5F1000000000000000000007 /* WakingScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F2000000000000000000007 /* WakingScreen.swift */; };
+		5F1000000000000000000008 /* SleepFlowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F2000000000000000000008 /* SleepFlowView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -62,6 +70,14 @@
 		EB56EA752E634CE860BAF422 /* MorningScoreCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MorningScoreCalculator.swift; sourceTree = "<group>"; };
 		F268ECF204D8E85DCCA58E49 /* AntiCheatService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AntiCheatService.swift; sourceTree = "<group>"; };
 		FE1591E2E84DF83501EF5DA4 /* AlarmViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlarmViewModel.swift; sourceTree = "<group>"; };
+		5F2000000000000000000001 /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
+		5F2000000000000000000002 /* NightTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NightTheme.swift; sourceTree = "<group>"; };
+		5F2000000000000000000003 /* WheelTimePicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WheelTimePicker.swift; sourceTree = "<group>"; };
+		5F2000000000000000000004 /* SleepComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SleepComponents.swift; sourceTree = "<group>"; };
+		5F2000000000000000000005 /* SetupScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupScreen.swift; sourceTree = "<group>"; };
+		5F2000000000000000000006 /* SleepScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SleepScreen.swift; sourceTree = "<group>"; };
+		5F2000000000000000000007 /* WakingScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WakingScreen.swift; sourceTree = "<group>"; };
+		5F2000000000000000000008 /* SleepFlowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SleepFlowView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -142,8 +158,24 @@
 				AB19CFBBF95A028A0A9E10E7 /* SettingsView.swift */,
 				94A4A38D2DEB318447A4D97A /* StepCounterView.swift */,
 				972D2232D9E4BDF2790E74EB /* SuccessView.swift */,
+				5F3000000000000000000001 /* SleepFlow */,
 			);
 			path = Views;
+			sourceTree = "<group>";
+		};
+		5F3000000000000000000001 /* SleepFlow */ = {
+			isa = PBXGroup;
+			children = (
+				5F2000000000000000000001 /* AppState.swift */,
+				5F2000000000000000000002 /* NightTheme.swift */,
+				5F2000000000000000000003 /* WheelTimePicker.swift */,
+				5F2000000000000000000004 /* SleepComponents.swift */,
+				5F2000000000000000000005 /* SetupScreen.swift */,
+				5F2000000000000000000006 /* SleepScreen.swift */,
+				5F2000000000000000000007 /* WakingScreen.swift */,
+				5F2000000000000000000008 /* SleepFlowView.swift */,
+			);
+			path = SleepFlow;
 			sourceTree = "<group>";
 		};
 		A9B143E97240565E5B96A5DC /* Products */ = {
@@ -251,6 +283,14 @@
 				AFC688A7EA6CC47BF4B7E327 /* StepCounterView.swift in Sources */,
 				278F815C74D040EFE0179A59 /* SuccessView.swift in Sources */,
 				9A2F09080C258C342E0FD4EA /* WakeRecord.swift in Sources */,
+				5F1000000000000000000001 /* AppState.swift in Sources */,
+				5F1000000000000000000002 /* NightTheme.swift in Sources */,
+				5F1000000000000000000003 /* WheelTimePicker.swift in Sources */,
+				5F1000000000000000000004 /* SleepComponents.swift in Sources */,
+				5F1000000000000000000005 /* SetupScreen.swift in Sources */,
+				5F1000000000000000000006 /* SleepScreen.swift in Sources */,
+				5F1000000000000000000007 /* WakingScreen.swift in Sources */,
+				5F1000000000000000000008 /* SleepFlowView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
