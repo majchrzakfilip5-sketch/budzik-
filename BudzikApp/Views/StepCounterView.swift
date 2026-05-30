@@ -22,7 +22,7 @@ struct StepCounterView: View {
                         .animation(.easeOut(duration: 0.25), value: viewModel.progress)
 
                     VStack(spacing: 6) {
-                        Text("\(viewModel.stepCount)")
+                        Text("\(viewModel.displayedStepCount)")
                             .font(.system(size: 84, weight: .bold, design: .rounded))
                             .contentTransition(.numericText())
                         Text("/ \(viewModel.stepGoal)")
@@ -50,22 +50,10 @@ struct StepCounterView: View {
                 }
             }
         }
-        .alert(
-            "Ups!",
-            isPresented: Binding(
-                get: { viewModel.cheatWarning != nil },
-                set: { if !$0 { viewModel.dismissCheatWarning() } }
-            ),
-            presenting: viewModel.cheatWarning
-        ) { _ in
-            Button("OK") { viewModel.dismissCheatWarning() }
-        } message: { warning in
-            Text(warning)
-        }
     }
 
     private var motivationMessage: String {
-        let remaining = viewModel.stepsRemaining
+        let remaining = max(0, viewModel.stepGoal - viewModel.displayedStepCount)
         if remaining > 70 {
             return "Idziemy! Każdy krok się liczy."
         }

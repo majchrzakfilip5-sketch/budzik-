@@ -19,13 +19,13 @@
 		9A2F09080C258C342E0FD4EA /* WakeRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 402D7BE938DE866152AA4C7C /* WakeRecord.swift */; };
 		9BF2ACCB60B57BE72C928B5F /* AlarmViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE1591E2E84DF83501EF5DA4 /* AlarmViewModel.swift */; };
 		AAAA1111AAAA1111AAAA1111 /* alarm.caf in Resources */ = {isa = PBXBuildFile; fileRef = BBBB2222BBBB2222BBBB2222 /* alarm.caf */; };
-		CCCC3333CCCC3333CCCC3333 /* alarm_loop.caf in Resources */ = {isa = PBXBuildFile; fileRef = DDDD4444DDDD4444DDDD4444 /* alarm_loop.caf */; };
 		AFC688A7EA6CC47BF4B7E327 /* StepCounterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94A4A38D2DEB318447A4D97A /* StepCounterView.swift */; };
 		BCDF17A3EDFFB88F4635900E /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB19CFBBF95A028A0A9E10E7 /* SettingsView.swift */; };
 		C42D9F1EA8D896DC29CC5D89 /* AlarmSetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BD11B415792C5BA1B53E6D4 /* AlarmSetupView.swift */; };
 		C45658224C5B91535DDCD003 /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = E94390D7DA15D27ADDFA22EC /* Constants.swift */; };
 		C5967C3BEDD975B26539C110 /* AudioService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D11817BBFC58A08A2BF94C6 /* AudioService.swift */; };
 		C7CAB15D1378DC1527A0AED3 /* HistoryViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F301239B4F36BE5D8903B7C /* HistoryViewModel.swift */; };
+		CCCC3333CCCC3333CCCC3333 /* alarm_loop.caf in Resources */ = {isa = PBXBuildFile; fileRef = DDDD4444DDDD4444DDDD4444 /* alarm_loop.caf */; };
 		D5E54036A003BFB2A5BB4C37 /* Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B2192FA4BBAC96F67A0401C /* Extensions.swift */; };
 		D98ADA72FC875D854824E2F4 /* ActiveAlarmView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB246D996685B2D4579DB4A5 /* ActiveAlarmView.swift */; };
 		E0753F523BEC1FC29FF3BF8B /* PedometerService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD0726718D69ACA6889594DD /* PedometerService.swift */; };
@@ -53,10 +53,10 @@
 		AB19CFBBF95A028A0A9E10E7 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		B26037F39DBDD06AFC2DEA59 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		BBBB2222BBBB2222BBBB2222 /* alarm.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = alarm.caf; sourceTree = "<group>"; };
-		DDDD4444DDDD4444DDDD4444 /* alarm_loop.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = alarm_loop.caf; sourceTree = "<group>"; };
 		BD0726718D69ACA6889594DD /* PedometerService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PedometerService.swift; sourceTree = "<group>"; };
 		C17238A151D5C6EEA7E299F7 /* ActiveAlarmViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActiveAlarmViewModel.swift; sourceTree = "<group>"; };
 		CB246D996685B2D4579DB4A5 /* ActiveAlarmView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActiveAlarmView.swift; sourceTree = "<group>"; };
+		DDDD4444DDDD4444DDDD4444 /* alarm_loop.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = alarm_loop.caf; sourceTree = "<group>"; };
 		E63F6AF02949EC908866BAAE /* BudzikApp.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = BudzikApp.entitlements; sourceTree = "<group>"; };
 		E94390D7DA15D27ADDFA22EC /* Constants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Constants.swift; sourceTree = "<group>"; };
 		EB56EA752E634CE860BAF422 /* MorningScoreCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MorningScoreCalculator.swift; sourceTree = "<group>"; };
@@ -264,13 +264,15 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = BudzikApp/Resources/BudzikApp.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = L5BXPP7D84;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				INFOPLIST_FILE = BudzikApp/Resources/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.budzik.BudzikApp;
+				PRODUCT_BUNDLE_IDENTIFIER = com.budzik.BudzikAppChrisEdit;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -414,13 +416,15 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = BudzikApp/Resources/BudzikApp.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = L5BXPP7D84;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				INFOPLIST_FILE = BudzikApp/Resources/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.budzik.BudzikApp;
+				PRODUCT_BUNDLE_IDENTIFIER = com.budzik.BudzikAppChrisEdit;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};

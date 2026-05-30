@@ -27,7 +27,10 @@ final class AudioService {
     /// (`ActiveAlarmViewModel.startSession`) is reached only after the user
     /// taps the notification, which brings the app forward.
     func playAlarm() {
-        guard !isPlaying else { return }
+        if isPlaying {
+            player?.play()
+            return
+        }
 
         do {
             // .playback overrides the silent switch; .default mode keeps things simple.
@@ -121,5 +124,31 @@ final class AudioService {
         @unknown default:
             break
         }
+    }
+}
+
+@MainActor
+final class VibrationService {
+    static let shared = VibrationService()
+
+    private var timer: Timer?
+
+    private init() {}
+
+    func startWalkingPulse() {
+        guard timer == nil else { return }
+        vibrate()
+        timer = Timer.scheduledTimer(withTimeInterval: Constants.walkingVibrationInterval, repeats: true) { _ in
+            AudioServicesPlaySystemSound(kSystemSoundID_Vibrate)
+        }
+    }
+
+    func stopWalkingPulse() {
+        timer?.invalidate()
+        timer = nil
+    }
+
+    private func vibrate() {
+        AudioServicesPlaySystemSound(kSystemSoundID_Vibrate)
     }
 }

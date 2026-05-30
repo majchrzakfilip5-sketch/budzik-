@@ -27,7 +27,7 @@ targets:
     info:
       path: BudzikApp/Resources/Info.plist
       properties:
-        CFBundleDisplayName: Budzik 100 Kroków
+        CFBundleDisplayName: Budzik 100 Kroków Chris Edit
         CFBundleDevelopmentRegion: pl
         UILaunchScreen: {}
         UISupportedInterfaceOrientations:
@@ -39,7 +39,7 @@ targets:
           - processing
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.budzik.BudzikApp
+        PRODUCT_BUNDLE_IDENTIFIER: com.budzik.BudzikAppChrisEdit
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         ENABLE_USER_SCRIPT_SANDBOXING: "YES"

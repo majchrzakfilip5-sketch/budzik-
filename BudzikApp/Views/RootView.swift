@@ -1,5 +1,6 @@
 import SwiftUI
 import SwiftData
+import UserNotifications
 
 struct RootView: View {
     @Environment(\.modelContext) private var modelContext
@@ -26,13 +27,16 @@ struct RootView: View {
                 ActiveAlarmView(viewModel: vm, alarm: alarm, onFinish: handleSessionFinish)
             }
         }
-        .onAppear(perform: requestPermissionsIfNeeded)
+        .onAppear {
+            requestPermissionsIfNeeded()
+            Task { await handleAppBecameActive() }
+        }
         .onReceive(NotificationCenter.default.publisher(for: .budzikAlarmFired)) { notif in
             handleAlarmFired(notif)
         }
         .onChange(of: scenePhase) { _, newPhase in
             if newPhase == .active {
-                Task { await rescheduleAlarms() }
+                Task { await handleAppBecameActive() }
             }
         }
     }
@@ -40,6 +44,48 @@ struct RootView: View {
     private func requestPermissionsIfNeeded() {
         Task {
             _ = await AlarmService.shared.requestPermission()
+        }
+    }
+
+    @MainActor
+    private func handleAppBecameActive() async {
+        if activeAlarmVM?.hasActiveSession == true {
+            activeAlarmVM?.reinforceCurrentFeedback()
+            showActiveAlarm = true
+            return
+        }
+
+        if await recoverDeliveredAlarmIfNeeded() {
+            return
+        }
+
+        await rescheduleAlarms()
+    }
+
+    @MainActor
+    private func recoverDeliveredAlarmIfNeeded() async -> Bool {
+        let delivered = await loadDeliveredNotifications()
+        guard let notification = delivered.first(where: { notification in
+            let isAlarm = notification.request.content.categoryIdentifier == Constants.NotificationCategory.alarm ||
+                notification.request.content.userInfo["alarmId"] != nil
+            let isRecent = Date().timeIntervalSince(notification.date) <= Constants.deliveredAlarmRecoverySeconds
+            return isAlarm && isRecent
+        }) else { return false }
+
+        let alarmId = notification.request.content.userInfo["alarmId"] as? String
+        guard let alarm = alarms.first(where: { $0.id.uuidString == alarmId }) ?? alarms.first(where: { $0.isActive }) else {
+            return false
+        }
+
+        startSession(for: alarm)
+        return true
+    }
+
+    private func loadDeliveredNotifications() async -> [UNNotification] {
+        await withCheckedContinuation { continuation in
+            UNUserNotificationCenter.current().getDeliveredNotifications { notifications in
+                continuation.resume(returning: notifications)
+            }
         }
     }
 

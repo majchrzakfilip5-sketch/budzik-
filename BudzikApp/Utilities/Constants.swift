@@ -8,6 +8,9 @@ enum Constants {
     static let minStepTimeSeconds = 15.0        // 100 steps faster than this = cheat
     static let antiCheatMaxCadence = 200        // steps per minute
     static let antiCheatCadenceWindowSeconds = 5.0
+    static let walkingVibrationInterval = 1.5
+    static let noMovementAlarmDelay = 5.0
+    static let deliveredAlarmRecoverySeconds = 6 * 60.0
 
     /// Threshold below which we treat the alarm as being "turned down" and
     /// force the AVAudioPlayer volume back to 1.0.

@@ -56,7 +56,9 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
             object: nil,
             userInfo: alarmId.map { ["alarmId": $0] } ?? [:]
         )
-        completionHandler([.banner, .sound, .list])
+
+        let isAlarm = notification.request.content.categoryIdentifier == Constants.NotificationCategory.alarm || alarmId != nil
+        completionHandler(isAlarm ? [.banner, .list] : [.banner, .sound, .list])
     }
 
     func userNotificationCenter(
